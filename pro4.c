@@ -2,16 +2,16 @@
 
 int main() {
   int n, key, found = -1;
+  int arr[100];
+  int i;
 
   // Input size
   printf("Enter number of elements: ");
   scanf("%d", &n);
 
-  int arr[n];
-
   // Input elements
   printf("Enter elements:\n");
-  for (int i = 0; i < n; i++) {
+  for (i = 0; i < n; i++) {
     scanf("%d", &arr[i]);
   }
 
@@ -20,7 +20,7 @@ int main() {
   scanf("%d", &key);
 
   // Linear Search
-  for (int i = 0; i < n; i++) {
+  for (i = 0; i < n; i++) {
     if (arr[i] == key) {
       found = i;
       break;

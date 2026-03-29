@@ -2,16 +2,20 @@
 
 int main() {
   int n, key;
+  int arr[100];
+  int i;
+  int low = 0, high, mid;
+  int found = -1;
 
   // Input size
   printf("Enter number of elements: ");
   scanf("%d", &n);
 
-  int arr[n];
+  high = n - 1;
 
   // Input sorted array
   printf("Enter sorted elements:\n");
-  for (int i = 0; i < n; i++) {
+  for (i = 0; i < n; i++) {
     scanf("%d", &arr[i]);
   }
 
@@ -19,12 +23,9 @@ int main() {
   printf("Enter element to search: ");
   scanf("%d", &key);
 
-  int low = 0, high = n - 1, mid;
-  int found = -1;
-
   // Binary Search
   while (low <= high) {
-    mid = (low + high) / 2;
+    mid = low + (high - low) / 2;
 
     if (arr[mid] == key) {
       found = mid;

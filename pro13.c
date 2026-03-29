@@ -8,12 +8,13 @@ int n;
 
 // Check if vertex can be added
 int isSafe(int v, int pos) {
+  int i;
   // Check adjacency
   if (graph[path[pos - 1]][v] == 0)
     return 0;
 
   // Check if already visited
-  for (int i = 0; i < pos; i++)
+  for (i = 0; i < pos; i++)
     if (path[i] == v)
       return 0;
 
@@ -22,21 +23,23 @@ int isSafe(int v, int pos) {
 
 // Print solution
 void printSolution() {
+  int i;
   printf("Cycle: ");
-  for (int i = 0; i < n; i++)
+  for (i = 0; i < n; i++)
     printf("%d ", path[i]);
   printf("%d\n", path[0]); // return to start
 }
 
 // Backtracking function
 void solve(int pos) {
+  int v;
   if (pos == n) {
     if (graph[path[pos - 1]][path[0]] == 1)
       printSolution();
     return;
   }
 
-  for (int v = 1; v < n; v++) {
+  for (v = 1; v < n; v++) {
     if (isSafe(v, pos)) {
       path[pos] = v;
       solve(pos + 1);
@@ -47,17 +50,18 @@ void solve(int pos) {
 
 // MAIN
 int main() {
+  int i, j;
   printf("Enter number of vertices: ");
   scanf("%d", &n);
 
   printf("Enter adjacency matrix:\n");
-  for (int i = 0; i < n; i++) {
-    for (int j = 0; j < n; j++) {
+  for (i = 0; i < n; i++) {
+    for (j = 0; j < n; j++) {
       scanf("%d", &graph[i][j]);
     }
   }
 
-  for (int i = 0; i < n; i++)
+  for (i = 0; i < n; i++)
     path[i] = -1;
 
   path[0] = 0; // start vertex
